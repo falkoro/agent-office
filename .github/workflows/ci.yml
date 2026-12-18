@@ -25,7 +25,8 @@ concurrency:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    # Set the repo variable LINUX_RUNNER to run this job on a self-hosted runner label.
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
 
     steps:
